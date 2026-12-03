@@ -5,6 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "exit 0",
+    "build": "tsdown",
+    "dev": "nodemon src/bot/index.ts",
+    "start": "node dist/index.js",
     "build-configs": "tsdown --config tsdown.configs.config.ts",
     "format": "pnpm run format-oxlint && pnpm run format-oxfmt && pnpm run format-markdownlint",
     "format-oxlint": "oxlint --fix",
@@ -26,14 +29,22 @@
   "type": "module",
   "devDependencies": {
     "@alextheman/configs": "1.5.4",
+    "@discordeno/types": "21.0.0",
     "@types/node": "26.6.11",
     "alex-c-line": "2.19.1",
     "husky": "9.1.7",
     "markdownlint-cli2": "0.24.2",
+    "nodemon": "3.1.14",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "tsdown": "0.23.8",
+    "tsx": "4.23.15",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@alextheman/utility": "5.36.0",
+    "discordeno": "21.0.0",
+    "dotenv": "18.0.10"
   }
 }
