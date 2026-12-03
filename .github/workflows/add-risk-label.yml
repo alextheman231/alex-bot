@@ -1,0 +1,19 @@
+name: Add risk label
+
+on:
+  pull_request:
+    types: [opened, edited]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  add-risk-label:
+    uses: alextheman231/github-actions/.github/workflows/add-risk-label.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    permissions:
+      pull-requests: write
+    with:
+      CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
