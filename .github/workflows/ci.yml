@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  merge_group:
+    types: [checks_requested]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package-ci:
+    uses: alextheman231/github-actions/.github/workflows/package-ci.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    with:
+      node-version: 26
+
+  actions-ci:
+    permissions:
+      contents: read
+    uses: alextheman231/github-actions/.github/workflows/actions-ci.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    with:
+      CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
+
+  pyproject-ci:
+    permissions:
+      contents: read
+    uses: alextheman231/github-actions/.github/workflows/pyproject-ci.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    with:
+      CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.ALEX_UP_BOT_PRIVATE_KEY }}
+
+  secret-scan-ci:
+    permissions:
+      contents: read
+    uses: alextheman231/github-actions/.github/workflows/secret-scan-ci.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    with:
+      github-push-before-sha: ${{ github.event.before }}
+      github-push-base-sha: ${{ github.event.base_ref }}
+      github-pull-base-sha: ${{ github.event.pull_request.base.sha }}
+    secrets:
+      GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
