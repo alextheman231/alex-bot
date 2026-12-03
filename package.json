@@ -4,11 +4,36 @@
   "description": "My Discord bot",
   "main": "index.js",
   "scripts": {
-    "test": "exit 0"
+    "test": "exit 0",
+    "build-configs": "tsdown --config tsdown.configs.config.ts",
+    "format": "pnpm run format-oxlint && pnpm run format-oxfmt && pnpm run format-markdownlint",
+    "format-oxlint": "oxlint --fix",
+    "format-markdownlint": "pnpm exec markdownlint-cli2 --fix \"**/*.md\" \"!{node_modules,dist}/**\" | grep -v \"^Finding:\"",
+    "format-oxfmt": "oxfmt \"./**/*.{ts,js,yml,yaml}\"",
+    "lint": "pnpm run lint-tsc && pnpm run lint-oxlint && pnpm run lint-markdownlint && pnpm run lint-oxfmt && pnpm run lint-pre-release",
+    "lint-oxlint": "oxlint",
+    "lint-markdownlint": "bash -o pipefail -c 'pnpm exec markdownlint-cli2 \"**/*.md\" \"!{node_modules,dist}/**\"| grep -v \"^Finding:\"'",
+    "lint-oxfmt": "oxfmt --check \"./**/*.{ts,js,yml,yaml}\"",
+    "lint-pre-release": "alex-c-line package-json check --rules no-pre-release-dependencies",
+    "lint-tsc": "tsc --noEmit",
+    "prepare": "husky",
+    "pre-commit": "pnpm run build-configs && alex-c-line pre-commit"
   },
   "keywords": [],
   "author": "alextheman",
   "license": "ISC",
   "packageManager": "pnpm@12.26.0",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@alextheman/configs": "1.5.4",
+    "@types/node": "26.6.11",
+    "alex-c-line": "2.19.1",
+    "husky": "9.1.7",
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "tsdown": "0.23.8",
+    "typescript": "7.0.2"
+  }
 }
