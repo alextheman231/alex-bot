@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   restrict-alex-up-bot-branches:
-    uses: alextheman231/github-actions/.github/workflows/restrict-alex-up-bot-branches.yml@3afc74f099e74b1beb17ab72d17af1f20e47e0ca # v14.9.0
+    uses: alextheman231/github-actions/.github/workflows/restrict-alex-up-bot-branches.yml@5789f4be375f147600268f263c952a39ac65db40 # v14.9.2
     with:
       CLIENT_ID: ${{ vars.ALEX_UP_BOT_CLIENT_ID }}
     secrets:
