@@ -8,7 +8,5 @@ workflows:
     '.github/workflows/check-labels.yml': []
     '.github/workflows/ci.yml': []
     '.github/workflows/commit-version-change.yml': []
-    '.github/workflows/publish.yml': []
     '.github/workflows/restrict-alex-up-bot-branches.yml': []
-    '.github/workflows/scheduled-patch-release.yml': []
     '.github/workflows/update-dependencies.yml': []
