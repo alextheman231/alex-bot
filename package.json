@@ -29,22 +29,22 @@
   "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
   "type": "module",
   "devDependencies": {
-    "@alextheman/configs": "1.5.4",
+    "@alextheman/configs": "1.5.5",
     "@discordeno/types": "21.0.0",
     "@types/node": "26.6.12",
-    "alex-c-line": "2.19.1",
+    "alex-c-line": "2.21.4",
     "husky": "9.1.7",
     "markdownlint-cli2": "0.25.0",
     "nodemon": "3.1.14",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
-    "tsdown": "0.23.11",
+    "tsdown": "0.23.13",
     "tsx": "4.23.16",
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@alextheman/utility": "5.36.0",
+    "@alextheman/utility": "6.2.1",
     "discordeno": "21.0.0",
     "dotenv": "18.0.10"
   }
